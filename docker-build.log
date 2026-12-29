@@ -1,0 +1,60 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from dockerfile
+#1 transferring dockerfile: 323B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 1.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 103B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#4 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 done
+#4 DONE 0.0s
+
+#5 [2/7] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 1.21kB done
+#6 DONE 0.0s
+
+#7 [3/7] RUN corepack enable
+#7 DONE 0.2s
+
+#8 [4/7] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+#8 DONE 0.0s
+
+#9 [5/7] RUN pnpm install --frozen-lockfile
+#9 0.146 ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.26.0.tgz
+#9 0.991 Downloading the pnpm 12.26.0 binary for linux-arm64...
+#9 2.989 Error: ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE
+#9 2.989 
+#9 2.989   × resolve package manager dependencies
+#9 2.989   ╰─▶ Cannot update packageManagerDependencies with "frozen-lockfile" because the lockfile is not up to date
+#9 2.989 
+#9 ERROR: process "/bin/sh -c pnpm install --frozen-lockfile" did not complete successfully: exit code: 1
+------
+ > [5/7] RUN pnpm install --frozen-lockfile:
+0.146 ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.26.0.tgz
+0.991 Downloading the pnpm 12.26.0 binary for linux-arm64...
+2.989 Error: ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE
+2.989 
+2.989   × resolve package manager dependencies
+2.989   ╰─▶ Cannot update packageManagerDependencies with "frozen-lockfile" because the lockfile is not up to date
+2.989 
+------
+dockerfile:9
+--------------------
+   7 |     COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+   8 |     
+   9 | >>> RUN pnpm install --frozen-lockfile
+  10 |     
+  11 |     COPY --chown=node:node . .
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c pnpm install --frozen-lockfile" did not complete successfully: exit code: 1
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/9t5qu21n14qumo11qd9xb3f7x
