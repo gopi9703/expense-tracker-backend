@@ -1,1 +1,1 @@
-export const validTransactionMethods = ['CASH', 'CREDIT CARD', 'DEBIT CARD', 'BANK_TRANSFER', 'UPI', 'WALLET', 'CHEQUE', 'OTHERS'];
+export const validTransactionMethods = ['CASH', 'CREDIT CARD', 'DEBIT CARD', 'BANK_TRANSFER', 'UPI', 'WALLET', 'CHEQUE', 'OTHERS', 'CASH'];
