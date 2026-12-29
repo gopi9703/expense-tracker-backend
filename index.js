@@ -9,7 +9,7 @@ import cors from "cors";
 
 const app = express();
 app.use(express.json(),helmet(), cors({
-  origin: process.env.CLIENT_URL,
+  origin: '*',
    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
    credentials: true
 }));
